@@ -1,360 +1,50 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Clickable profile images */
+.member img {
+    cursor: zoom-in;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-html, body {
-    width: 100%;
-    height: 458px;
-    overflow: hidden;
-    background: transparent;
-    font-family: "Segoe UI", Arial, sans-serif;
+.member img:hover {
+    border-color: #CFFFAC;
 }
 
-body {
-    display: flex;
-    justify-content: center;
-}
-
-.panel {
-    width: 320px;
-    height: 458px;
-    padding: 13px 15px 10px;
-    overflow: hidden;
-    color: #f5f7fa;
-    background: #091827;
-    border: 1px solid #243747;
-    border-radius: 11px;
-    display: flex;
-    flex-direction: column;
-}
-
-/* HEADER */
-
-.header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #263948;
-    flex-shrink: 0;
-}
-
-.header-icon {
-    width: 34px;
-    height: 34px;
-    display: flex;
+/* Image popup overlay */
+.image-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
     align-items: center;
     justify-content: center;
-    background: #cfffac;
-    color: #102c23;
-    border-radius: 8px;
-    font-size: 20px;
+    padding: 20px;
 }
 
-.header h2 {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.4px;
-}
-
-.header p {
-    font-size: 9px;
-    color: #9aabb9;
-    margin-top: 3px;
-}
-
-/* SECTION HEADINGS */
-
-.section-heading {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    color: #dce6eb;
+.image-popup.active {
     display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 9px;
 }
 
-.section-heading span {
-    color: #cfffac;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-/* TIMELINE */
-
-.timeline-section {
-    padding-top: 12px;
-    flex-shrink: 0;
-}
-
-.timeline {
-    padding-left: 4px;
-}
-
-.timeline-row {
-    height: 29px;
-    display: flex;
-    gap: 10px;
-    position: relative;
-}
-
-.timeline-row:not(.last)::before {
-    content: "";
-    position: absolute;
-    left: 3px;
-    top: 9px;
-    height: 24px;
-    width: 1px;
-    background: #344958;
-}
-
-.timeline-dot {
-    width: 7px;
-    height: 7px;
-    min-width: 7px;
-    margin-top: 3px;
-    border-radius: 50%;
-    background: #70818e;
-    z-index: 1;
-}
-
-.timeline-dot.active {
-    background: #cfffac;
-    box-shadow: 0 0 7px rgba(207,255,172,.45);
-}
-
-.timeline-content {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.timeline-content > span {
-    font-size: 10px;
-    font-weight: 600;
-    color: #e2e9ee;
-    line-height: 12px;
-}
-
-.date-line {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.date-line b {
-    font-size: 9px;
-    color: #a9b8c4;
-    font-weight: 500;
-}
-
-.date-line small {
-    font-size: 7px;
-    color: #81919d;
-    font-weight: 700;
-    letter-spacing: .6px;
-}
-
-.workshop-row .timeline-content > span {
-    color: #cfffac;
-}
-
-.date-line .workshop-label {
-    color: #cfffac;
-}
-
-/* REGISTRATION */
-
-.registration {
-    margin-top: 3px;
-    padding: 10px 0;
-    border-top: 1px solid #263948;
-    border-bottom: 1px solid #263948;
-    flex-shrink: 0;
-}
-
-.registration .section-heading {
-    margin-bottom: 8px;
-}
-
-.payment-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 7px;
-    padding: 8px;
-    background: #102438;
-    border-radius: 7px;
-}
-
-.fee-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.fee-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 7px;
-}
-
-.fee-row span {
-    font-size: 9px;
-    color: #c0cbd4;
-}
-
-.fee-row strong {
-    font-size: 10px;
-    color: #cfffac;
-    white-space: nowrap;
-}
-
-.payment-reminder {
-    font-size: 8px;
-    color: #e8c994;
-    line-height: 11px;
-    display: flex;
-    gap: 5px;
-    align-items: flex-start;
-    margin-top: 4px;
-}
-
-.payment-reminder span {
-    color: #e8c994;
-    font-weight: 800;
-}
-
-.qr-box {
-    width: 66px;
-    flex-shrink: 0;
-    text-align: center;
-}
-
-.qr-box img {
-    width: 57px;
-    height: 57px;
+.image-popup img {
+    max-width: 100%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
     object-fit: contain;
-    background: white;
-    padding: 3px;
-    border-radius: 4px;
-    display: block;
-    margin: auto auto 3px;
+    border: 2px solid #CFFFAC;
+    border-radius: 8px;
+    cursor: zoom-out;
 }
 
-.qr-box small {
-    font-size: 7px;
-    color: #cfffac;
-    font-weight: 700;
-    letter-spacing: .5px;
-}
-
-/* HIGHLIGHTS */
-
-.highlights {
-    padding-top: 10px;
-    flex-shrink: 0;
-}
-
-.highlights .section-heading {
-    margin-bottom: 6px;
-}
-
-.highlight-text {
-    font-size: 9px;
-    line-height: 14px;
-    color: #bac7d1;
-}
-
-.highlight-text i {
-    color: #cfffac;
-    font-style: normal;
-    padding: 0 1px;
-}
-
-.award {
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 9px;
-    background: rgba(207,255,172,.07);
-    border-left: 2px solid #cfffac;
-    border-radius: 3px;
-}
-
-.award-star {
-    font-size: 17px;
-    color: #cfffac;
-}
-
-.award div {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.award b {
-    font-size: 9px;
-    color: #edf4e9;
-}
-
-.award small {
-    font-size: 8px;
-    color: #aab9c4;
-}
-
-/* FOOTER */
-
-footer {
-    margin-top: auto;
-    padding-top: 7px;
-    border-top: 1px solid #263948;
-    display: flex;
-    justify-content: space-between;
-    flex-shrink: 0;
-}
-
-footer span {
-    color: #758997;
-    font-size: 7px;
-    font-weight: 700;
-    letter-spacing: .8px;
-}
-
-/* MOBILE */
-
-@media screen and (max-width: 340px) {
-    .panel {
-        width: 100%;
-        padding-left: 12px;
-        padding-right: 12px;
-        border-radius: 8px;
-    }
-
-    .header h2 {
-        font-size: 15px;
-    }
-
-    .timeline-content > span {
-        font-size: 9.5px;
-    }
-
-    .highlight-text {
-        font-size: 8.5px;
-    }
-}
-
-@media screen and (min-width: 341px) {
-    .panel {
-        width: min(320px, 100%);
-    }
+.popup-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #CFFFAC;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    background: transparent;
+    border: none;
 }
